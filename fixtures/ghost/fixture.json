@@ -14,5 +14,18 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "default.hbs": "<body>\n  {{{body}}}\n  {{ghost_foot}}\n</body>\n",
+    "home.hbs": "{{!< default}}\n<main>Home</main>\n",
+    "index.hbs": "{{!< default}}\n<h1 class=\"site-title\">Ghost blog headline</h1>\n",
+    "package.json": "{\n  \"name\": \"acme-theme\",\n  \"version\": \"1.0.0\",\n  \"engines\": {\n    \"ghost\": \">=5.0.0\"\n  }\n}\n",
+    "partials/post-card.hbs": "<article class=\"post-card\">Ghost post card</article>\n"
+  },
+  "production": {
+    "assets/built/screen.css": ".site-title{font-size:3rem}\n"
+  },
+  "rendered": {
+    "index.html": "<body><h1 id=\"title\" class=\"site-title\">Ghost blog headline</h1><article id=\"card\" class=\"post-card\">Ghost post card</article></body>\n"
+  }
 }
