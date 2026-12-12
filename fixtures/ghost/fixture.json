@@ -1,0 +1,18 @@
+{
+  "adapter": "ghost",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "index.hbs:2"
+        },
+        {
+          "id": "card",
+          "expect": "partials/post-card.hbs:1"
+        }
+      ]
+    }
+  ]
+}

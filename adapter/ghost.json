@@ -1,0 +1,98 @@
+{
+  "id": "ghost",
+  "name": "Ghost (Handlebars themes)",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Ghost 5 themes.",
+  "detect": {
+    "files": [
+      "default.hbs",
+      "index.hbs",
+      "post.hbs",
+      "partials/*.hbs",
+      "package.json"
+    ],
+    "requireFiles": [
+      "default.hbs",
+      "package.json"
+    ],
+    "contains": [
+      {
+        "file": "package.json",
+        "text": "\"engines\""
+      }
+    ],
+    "weights": {
+      "file": 0.2,
+      "content": 0.2
+    },
+    "threshold": 0.6
+  },
+  "devServer": {
+    "command": "ghost start",
+    "url": "http://localhost:2368",
+    "timeoutSec": 120,
+    "alternatives": [
+      {
+        "when": "docker-compose.yml",
+        "command": "docker compose up -d",
+        "url": "http://localhost:2368"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "partials/**/*.hbs"
+    ],
+    "exclude": [],
+    "kind": "ghost-partial"
+  },
+  "styling": [
+    {
+      "glob": "*.hbs",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "assets/css/screen.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npx gscan ."
+    ],
+    "outputGlobs": [
+      "**/*.hbs",
+      "assets/built/**/*.{js,css}"
+    ]
+  },
+  "promote": {
+    "routeFile": "custom-{kebab}.hbs",
+    "indexFile": "home.hbs",
+    "componentFile": "partials/{kebab}.hbs",
+    "assetDir": "assets/images/",
+    "assetUrl": "{{asset \"images/{file}\"}}",
+    "fontDir": "assets/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/css/fonts.css",
+    "motion": "css",
+    "rules": "Write a custom template ({{!< default}} at the top) and tell the user to pick it for a page in Ghost Admin. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited."
+    }
+  ],
+  "editRulesFile": "skills/ghost-design/SKILL.md"
+}
